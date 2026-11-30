@@ -15,6 +15,7 @@ For every ``horizontal_grid_cell`` entry in the EMD source branch this opens:
 Grid cells that span more than one region are skipped: they cannot be used for
 model output, so they do not belong in the CVs
 (https://github.com/WCRP-CMIP/CMIP7-CVs/issues/503).
+Grid cells listed in ``EXCLUDED_GRID_IDS`` are skipped too.
 
 Existing target entries are left untouched, so re-running the script only ever
 adds the entries that are still missing. Pass ``--dry-run`` to print the pull
@@ -56,6 +57,18 @@ from github_form_processor.text import dumps_json
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 CONTEXT_FILE = "000_context.jsonld"
+
+# EMD grid cells that must never be synchronised into the CVs, with the reason.
+# The EMD versions of these grids can't be used as-is, so the CV entries are
+# maintained by hand and the sync would otherwise re-propose them on every run
+# (https://github.com/WCRP-CMIP/WCRP-universe/pull/465).
+EXCLUDED_GRID_IDS: dict[str, str] = {
+    "g015": (
+        "EMD region '30S-90S' is the region's drs_name, "
+        "not its universe id '30s-90s'"
+    ),
+    "g285": "reverted in WCRP-CMIP/WCRP-universe#465",
+}
 
 
 # --------------------------------------------------------------------------- #
@@ -722,6 +735,16 @@ def sync(
         )
         for grid in unusable_grids:
             typer.echo(f"    {grid.id} (regions: {', '.join(grid.region)})")
+
+    # Grid cells excluded by hand (see EXCLUDED_GRID_IDS). Both the CMIP7-CVs
+    # and WCRP-universe pull requests are planned from ``grids``, so filtering
+    # here keeps them out of both repositories.
+    excluded_grids = [grid for grid in grids if grid.id in EXCLUDED_GRID_IDS]
+    grids = [grid for grid in grids if grid.id not in EXCLUDED_GRID_IDS]
+    if excluded_grids:
+        typer.echo(f"  skipping {len(excluded_grids)} excluded grid entries:")
+        for grid in excluded_grids:
+            typer.echo(f"    {grid.id} ({EXCLUDED_GRID_IDS[grid.id]})")
 
     def body(directory: str, emd_directory: str) -> str:
         return PR_BODY.format(
