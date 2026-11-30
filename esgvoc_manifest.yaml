@@ -2,10 +2,15 @@ schema_version: '1'
 project:
   id: cmip7
   name: CMIP7 Controlled Vocabulary
-cv_version: 2.5.9
-universe_version: 3.4.9
+cv_version: 2.5.10
+universe_version: 3.4.11
 esgvoc:
   min_version: 7.1.0
 release_notes: |
-  - activity: 2 modified
-  - experiment: 5 added, 30 modified
+  - activity: 1 added, 1 modified
+  - branded_variable: 1 added, 5 modified
+  - data_coordinate: 2 modified
+  - experiment: 24 added, 3 modified
+  - formula_term: 2 added
+  - grid_axis: 5 modified
+  - table: 8 modified
