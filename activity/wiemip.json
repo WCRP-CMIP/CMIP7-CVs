@@ -1,0 +1,9 @@
+{
+    "@context": "000_context.jsonld",
+    "id": "wiemip",
+    "type": "activity",
+    "description": "Warming-Induced Emissions Model Intercomparison Project: WIEMIP uses offline land models to investigate the response of various Earth processes affected by warming (including fire, wetlands and wetland methane, nitrogen cycling, soil nitrous oxide, BVOCs, permafrost emissions, and vegetation demography) using idealized and future scenarios. The idealized scenarios are 1pctCO2 experiments, run offline, with an additional \"factorial\" requirement. The factorial experiments require models to turn warming-induced processes on and off to understand the impact each process has on land carbon feedback factors (beta, gamma). Future scenarios are composed of CMIP7 ScenarioMIP scenarios along with custom constant-temperature-after-peak (CTAP) scenarios to understand the effects of overshoot, stabilization, and non-overshoot.",
+    "drs_name": "WIEMIP",
+    "experiments": [],
+    "urls": []
+}
