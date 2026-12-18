@@ -1,0 +1,25 @@
+{
+    "@context": "000_context.jsonld",
+    "id": "historical-cmip6",
+    "type": "experiment",
+    "description": "Response to all historical forcings using CMIP6-era forcings.  CMIP6 historical forcings up to 2014 and CMIP6 SSP2-4.5 forcings thereafter.",
+    "drs_name": "historical-CMIP6",
+    "start_timestamp": "1850-01-01",
+    "end_timestamp": "2035-12-31",
+    "activity": "damip",
+    "additional_allowed_model_components": [
+        "aer",
+        "chem",
+        "bgc"
+    ],
+    "branch_information": "It is left to modeling centers how they would prefer to initialize this experiment.  Preferably a piControl would be performed with the same model using CMIP6 piControl emissions and this experiment would be branched from this after some spin-up time at a time of your choosing.  The alternative is to start directly from the CMIP7 piControl but recognizing that there may be some drift associated with the switch from CMIP7 to CMIP6 emissions.  It is recommended that whatever is done is documented in the metadata.",
+    "min_ensemble_size": 3,
+    "parent_activity": null,
+    "parent_experiment": null,
+    "parent_mip_era": null,
+    "required_model_components": [
+        "aogcm"
+    ],
+    "tier": 3,
+    "min_number_yrs_per_sim": 186.0
+}
