@@ -1,0 +1,22 @@
+{
+    "@context": "000_context.jsonld",
+    "id": "esm-flat10-rev",
+    "type": "experiment",
+    "description": "Emissions-driven variant of esm-flat10, branching from esm-flat10-zec after 100 years of net zero, running with -10 PgC/yr of carbon removal.\n\nThis provides a cleaner assessment of any asymmetry between the response to positive and negative emissions.",
+    "drs_name": "esm-flat10-rev",
+    "start_timestamp": "2050-01-01",
+    "end_timestamp": "2169-12-31",
+    "activity": "c4mip",
+    "additional_allowed_model_components": [],
+    "branch_information": "this experiment should branch from the esm-flat10-zec simulation at year 2050, which is 100 years after the start of esm-flat10-zec. At this point emissions switch abruptly to -10 PgC yr to remove the CO2 emitted during the initial ramp up phase of esm-flat10.",
+    "min_ensemble_size": 1,
+    "parent_activity": "cmip",
+    "parent_experiment": "esm-flat10-zec",
+    "parent_mip_era": null,
+    "required_model_components": [
+        "aogcm",
+        "bgc"
+    ],
+    "tier": 1,
+    "min_number_yrs_per_sim": 120.0
+}
