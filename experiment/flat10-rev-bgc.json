@@ -1,0 +1,22 @@
+{
+    "@context": "000_context.jsonld",
+    "id": "flat10-rev-bgc",
+    "type": "experiment",
+    "description": "Biogeochemically coupled (BGC) version of esm-flat10-rev. Driven by prescribed CO2 concentration taken from the esm-flat10-rev of the ESM (i.e. the carbon cycle only 'sees' the increase in atmospheric carbon dioxide, not any change in temperature). All other conditions are kept the same as piControl.\n\nThis provides the opportunity to diagnose climate-carbon cycle feedbacks from the flat10-rev simulations by having a BGC variant with identical CO2 concentration.",
+    "drs_name": "flat10-rev-bgc",
+    "start_timestamp": "2050-01-01",
+    "end_timestamp": "2169-12-31",
+    "activity": "c4mip",
+    "additional_allowed_model_components": [],
+    "branch_information": "this experiment should run exactly parallel to the esm-flat10-rev simulation. In the same way that esm-flat10-rev branches from esm-flat10-zec after 100 years, this simulation should branch from flat10-zec-bgc after 100 years (i.e. at 2050). It therefore follows the same years, and same CO2 concentration as esm-flat10-zec, but in BGC mode (only carbon cycle sees changing CO2). It should run for 120 years.",
+    "min_ensemble_size": 1,
+    "parent_activity": "c4mip",
+    "parent_experiment": "flat10-zec-bgc",
+    "parent_mip_era": null,
+    "required_model_components": [
+        "aogcm",
+        "bgc"
+    ],
+    "tier": 1,
+    "min_number_yrs_per_sim": 120.0
+}
